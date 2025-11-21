@@ -48,7 +48,7 @@ namespace Lab13.Controllers
             _context.Students.Add(student);
             _context.SaveChanges();
 
-            return Ok(new { Message = "Student created successfully." });
+            return Ok(new { Message = "Creado" });
         }
     }
 }

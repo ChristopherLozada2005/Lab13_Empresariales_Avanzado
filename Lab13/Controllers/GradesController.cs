@@ -42,38 +42,30 @@ namespace Lab13.Controllers
             _context.Grades.Add(grade);
             _context.SaveChanges();
 
-            return Ok(new { Message = "Grade created successfully." });
+            return Ok(new { Message = "Creado" });
         }
 
         [HttpPut("{id}")]
         public IActionResult Update(int id, GradeRequestUpdate request)
         {
             var grade = _context.Grades.FirstOrDefault(g => g.GradeID == id && g.Active);
-            if (grade == null)
-            {
-                return NotFound(new { Message = "Grade not found." });
-            }
 
             grade.Name = request.Name;
             grade.Description = request.Description;
 
             _context.SaveChanges();
-            return Ok(new { Message = "Grade updated successfully." });
+            return Ok(new { Message = "Actualizado" });
         }
 
         [HttpDelete("{id}")]
         public IActionResult Delete(int id)
         {
             var grade = _context.Grades.FirstOrDefault(g => g.GradeID == id && g.Active);
-            if (grade == null)
-            {
-                return NotFound(new { Message = "Grade not found." });
-            }
 
             grade.Active = false;
 
             _context.SaveChanges();
-            return Ok(new { Message = "Grade deleted successfully." });
+            return Ok(new { Message = "Eliminado" });
         }
     }
 }

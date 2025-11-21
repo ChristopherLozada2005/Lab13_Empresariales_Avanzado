@@ -44,7 +44,7 @@ namespace Lab13.Controllers
             _context.Enrollments.Add(enrollment);
             _context.SaveChanges();
 
-            return Ok(new { Message = "Enrollment created successfully." });
+            return Ok(new { Message = "Creado" });
         }
     }
 }
